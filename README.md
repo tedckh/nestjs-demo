@@ -12,11 +12,19 @@ Two distinct implementation strategies have been created on separate branches fo
 
 ---
 
-## 📂 Approach A: YAML + Environment Variables Hybrid (Current Branch)
+## 📂 Approach A: YAML + Environment Variables Hybrid
 
 > **Branch Name:** `feat/config-yaml-env-hybrid`
 
 This approach leverages structural YAML files as the configuration skeleton and implements a custom regex loader to support `${VAR:-default}` fallback syntax, balancing readability with deployment flexibility.
+
+---
+
+## 📂 Approach B: Pure TypeScript Strongly-Typed Object Scheme (Current Branch)
+
+> **Branch Name:** `feat/config-pure-ts`
+
+This strategy replaces external configuration layouts entirely with native TypeScript interfaces and configuration objects, mapping environmental mappings natively to maximize compile-time validation.
 
 ### 🚀 Local Development Quickstart
 
@@ -29,7 +37,7 @@ This approach leverages structural YAML files as the configuration skeleton and 
    ```bash
    npm run start:dev
    ```
-   _Note: The application prioritizes variables inside `.env.local`. If the file is missing, the native `${PORT:-3000}` syntax in the YAML file ensures the app can fallback to safe defaults and launch out-of-the-box._
+   _Note: The application aggregates configurations via an unpolluted runtime mapper inside `env.config.ts`. If the `.env.local` file is missing, standard fallbacks within the code prevent crashes and launch the application seamlessly._
 
 ### 🐳 Local Docker Containerization Testing
 
@@ -43,15 +51,9 @@ _Mechanism: `docker-compose.yaml` contains no hardcoded strings. It implicitly r
 
 ---
 
-## 📂 Approach B: Pure TypeScript Strongly-Typed Object Scheme
+## 🔄 Comparison Matrix (A/B Test Evaluation)
 
-> **Branch Name:** `feat/config-pure-ts`
-
-To review this approach, checkout to the corresponding branch. This strategy replaces YAML structures entirely with native TypeScript interfaces and configuration objects.
-
-### 🔄 Comparison Matrix (A/B Test Evaluation)
-
-| Metric                      | Approach A (YAML Hybrid)                                                                                                 | Approach B (Pure TypeScript)                                                                                            |
+| Metric                      | Approach A (YAML Hybrid)                                                                                                 | Approach B (Pure TypeScript) (Current Branch)                                                                           |
 | :-------------------------- | :----------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------- |
 | **Readability & Structure** | 🌟 **Excellent**. Offers clear tree structures, visual comments, and alignment with modern DevOps (Docker, K8s) syntax.  | 🧪 **Fair**. Structure is buried inside application objects, making it less intuitive for non-Node.js DevOps engineers. |
 | **Type Safety**             | 🧪 **Fair**. Relies on dot-notation string paths (e.g., `db.host`), meaning typos will not cause compile-time errors.    | 🌟 **Perfect**. Provides robust IDE autocompletion, type inference, and static compilation checks.                      |
