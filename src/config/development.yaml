@@ -1,0 +1,11 @@
+server:
+  port: ${PORT:-3000}
+  apiPrefix: ${API_PREFIX:-api/v1}
+db:
+  host: ${DB_HOST:-localhost}
+  port: ${DB_PORT:-5432}
+  username: ${DB_USER:-postgres}
+  password: ${DB_PASSWORD:-postgres}
+  database: ${DB_NAME:-nestjs_db}
+jwt:
+  secret: ${JWT_SECRET:-local_secret_key}
